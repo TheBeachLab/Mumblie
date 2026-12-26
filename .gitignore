@@ -1,0 +1,17 @@
+# Xcode session and build products
+xcuserdata/
+*.xcuserstate
+DerivedData/
+.build/
+*.xcresult
+*.ipa
+*.xcarchive
+.DS_Store
+*.mobileprovision
+*.p12
+*.p8
+.env
+
+# Local build-time presets and signing overrides
+Local.xcconfig
+*.private.xcconfig

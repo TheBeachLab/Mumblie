@@ -1,0 +1,678 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		003018610A4918F2B61B4FBE /* RadioAudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 234D2A205A3BAB45B193FEA4 /* RadioAudio.swift */; };
+		0BDAD0D464AED0CCC7E8E4A3 /* AudioTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EC98910F613EA32A5F0D1D0 /* AudioTests.swift */; };
+		0C4C649CD9B00DC64442A52D /* MumbleSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC95B1598F7FCC9C4CE0336 /* MumbleSession.swift */; };
+		21425EDC2F1C7E2AA5189C5F /* MumblieUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3ABB51894326CBB6EB0C8FBA /* MumblieUITests.swift */; };
+		2FE2BC59FBC657DD31ED00CA /* Materials.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E7D7845DD4F7F1B0E334BC2 /* Materials.swift */; };
+		42926DBD522DEC2E3EA096A9 /* RadioDisplay.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB64F6FF5B206218391E6B13 /* RadioDisplay.swift */; };
+		48D7909500693586DBC3E75F /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9050B01613E614EC54932715 /* Foundation.framework */; };
+		4D8643A2E0E831E47E4DF3FE /* RadioView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86F6539444EA305E4929EFF9 /* RadioView.swift */; };
+		50B3474B20E7785F905BB989 /* MumbleWire.swift in Sources */ = {isa = PBXBuildFile; fileRef = 144CE340E9E7DDDB2D0EF5DD /* MumbleWire.swift */; };
+		5317D9D747ABAFA2F90B45E6 /* Radio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CF55DCC23FA37F3B2920F68 /* Radio.swift */; };
+		5879137103C0BF401A22297A /* RadioTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CCA0D98FB93A5D694020846 /* RadioTests.swift */; };
+		5E96BDAA90AE9C97F845B573 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9F1B78585CEC850674932444 /* Assets.xcassets */; };
+		8D26365B1D3435FDDC2952A8 /* OpusCodec.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35BBDC984FD64D7F3751B536 /* OpusCodec.swift */; };
+		9AED1B2B4B69EDE0844CA4E4 /* Station.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5946CA87AC983DFA10667853 /* Station.swift */; };
+		A70048A967CE598855182D5A /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9050B01613E614EC54932715 /* Foundation.framework */; };
+		B2B5E0D0B1F568F2E258FF43 /* NetworkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E1A737931C3AD084A09DE4 /* NetworkTests.swift */; };
+		B680F1348830BFA6F820F025 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9050B01613E614EC54932715 /* Foundation.framework */; };
+		C60447F3567F6C0D1D06B6C7 /* MumblieApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50EB358662048795B2E7E318 /* MumblieApp.swift */; };
+		D9E6F586B0734210BF3BE060 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 237A8870533F8E79B8240F08 /* PrivacyInfo.xcprivacy */; };
+		E270DA661F8C4FD5FDEFBB07 /* StationSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 632C4458AD9E1DBD1BCDE4EB /* StationSettings.swift */; };
+		E473184329C6AF36CFF27A15 /* MumbleClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3DABA5C22E01F55E5FF48E9 /* MumbleClient.swift */; };
+		E918A0926C509DB42D6953ED /* InteropTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90F711357E72D156B4571B15 /* InteropTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		3861AFD74174397CDA5C3E8E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E10722BC8913709B9687A998 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6EDF2AB41BAEC2D488CDB16C;
+			remoteInfo = Mumblie;
+		};
+		4DF02769A9EA790F87CF04A9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E10722BC8913709B9687A998 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6EDF2AB41BAEC2D488CDB16C;
+			remoteInfo = Mumblie;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0E7D7845DD4F7F1B0E334BC2 /* Materials.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Materials.swift; sourceTree = "<group>"; };
+		0EC98910F613EA32A5F0D1D0 /* AudioTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AudioTests.swift; sourceTree = "<group>"; };
+		144CE340E9E7DDDB2D0EF5DD /* MumbleWire.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MumbleWire.swift; sourceTree = "<group>"; };
+		234D2A205A3BAB45B193FEA4 /* RadioAudio.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RadioAudio.swift; sourceTree = "<group>"; };
+		237A8870533F8E79B8240F08 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		341C14ADF44C1703FA1BBD08 /* Mumblie.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Mumblie.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		35BBDC984FD64D7F3751B536 /* OpusCodec.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OpusCodec.swift; sourceTree = "<group>"; };
+		3ABB51894326CBB6EB0C8FBA /* MumblieUITests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MumblieUITests.swift; sourceTree = "<group>"; };
+		50EB358662048795B2E7E318 /* MumblieApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MumblieApp.swift; sourceTree = "<group>"; };
+		5946CA87AC983DFA10667853 /* Station.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Station.swift; sourceTree = "<group>"; };
+		5CF55DCC23FA37F3B2920F68 /* Radio.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Radio.swift; sourceTree = "<group>"; };
+		632C4458AD9E1DBD1BCDE4EB /* StationSettings.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StationSettings.swift; sourceTree = "<group>"; };
+		64E1A737931C3AD084A09DE4 /* NetworkTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NetworkTests.swift; sourceTree = "<group>"; };
+		7AB1E80F1D86BC106F4ACDD6 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		86F6539444EA305E4929EFF9 /* RadioView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RadioView.swift; sourceTree = "<group>"; };
+		8CCA0D98FB93A5D694020846 /* RadioTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RadioTests.swift; sourceTree = "<group>"; };
+		9050B01613E614EC54932715 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		90F711357E72D156B4571B15 /* InteropTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = InteropTests.swift; sourceTree = "<group>"; };
+		9F1B78585CEC850674932444 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A3DABA5C22E01F55E5FF48E9 /* MumbleClient.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MumbleClient.swift; sourceTree = "<group>"; };
+		ABC95B1598F7FCC9C4CE0336 /* MumbleSession.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MumbleSession.swift; sourceTree = "<group>"; };
+		B260F562C4CCAF97E7DD6F44 /* MumblieUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MumblieUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D011299EB68CB4C14FFEE947 /* MumblieTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MumblieTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		FB64F6FF5B206218391E6B13 /* RadioDisplay.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RadioDisplay.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		AB3DDF65334F8031F45FC966 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A70048A967CE598855182D5A /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C49F07648A17D83D199B6BE5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				48D7909500693586DBC3E75F /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EF9D430F7C60F3E883E2C321 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B680F1348830BFA6F820F025 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		125DCA1C851C57B0B6185B32 = {
+			isa = PBXGroup;
+			children = (
+				17CDCD26671FFDE3EF8395FF /* Products */,
+				F5D5D5C62F0DBD56D71D77F6 /* Frameworks */,
+				6ACB5E017E6348461E0550C7 /* Mumblie */,
+				C7264A45DE254666F709200C /* MumblieTests */,
+				5B2BA31F9266C4665AFF5EB9 /* MumblieUITests */,
+			);
+			sourceTree = "<group>";
+		};
+		17CDCD26671FFDE3EF8395FF /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				341C14ADF44C1703FA1BBD08 /* Mumblie.app */,
+				D011299EB68CB4C14FFEE947 /* MumblieTests.xctest */,
+				B260F562C4CCAF97E7DD6F44 /* MumblieUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		1F768585FD62F00E5E90C713 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				0E7D7845DD4F7F1B0E334BC2 /* Materials.swift */,
+				FB64F6FF5B206218391E6B13 /* RadioDisplay.swift */,
+				86F6539444EA305E4929EFF9 /* RadioView.swift */,
+				632C4458AD9E1DBD1BCDE4EB /* StationSettings.swift */,
+			);
+			name = Views;
+			path = Views;
+			sourceTree = "<group>";
+		};
+		52DFCDA4449B013E7832A379 /* Audio */ = {
+			isa = PBXGroup;
+			children = (
+				35BBDC984FD64D7F3751B536 /* OpusCodec.swift */,
+				234D2A205A3BAB45B193FEA4 /* RadioAudio.swift */,
+			);
+			name = Audio;
+			path = Audio;
+			sourceTree = "<group>";
+		};
+		5B2BA31F9266C4665AFF5EB9 /* MumblieUITests */ = {
+			isa = PBXGroup;
+			children = (
+				3ABB51894326CBB6EB0C8FBA /* MumblieUITests.swift */,
+			);
+			name = MumblieUITests;
+			path = MumblieUITests;
+			sourceTree = "<group>";
+		};
+		6ACB5E017E6348461E0550C7 /* Mumblie */ = {
+			isa = PBXGroup;
+			children = (
+				9F1B78585CEC850674932444 /* Assets.xcassets */,
+				52DFCDA4449B013E7832A379 /* Audio */,
+				7AB1E80F1D86BC106F4ACDD6 /* Info.plist */,
+				50EB358662048795B2E7E318 /* MumblieApp.swift */,
+				BA38C32C8A1E6A142FE54576 /* Network */,
+				5CF55DCC23FA37F3B2920F68 /* Radio.swift */,
+				5946CA87AC983DFA10667853 /* Station.swift */,
+				1F768585FD62F00E5E90C713 /* Views */,
+				237A8870533F8E79B8240F08 /* PrivacyInfo.xcprivacy */,
+			);
+			name = Mumblie;
+			path = Mumblie;
+			sourceTree = "<group>";
+		};
+		BA38C32C8A1E6A142FE54576 /* Network */ = {
+			isa = PBXGroup;
+			children = (
+				A3DABA5C22E01F55E5FF48E9 /* MumbleClient.swift */,
+				ABC95B1598F7FCC9C4CE0336 /* MumbleSession.swift */,
+				144CE340E9E7DDDB2D0EF5DD /* MumbleWire.swift */,
+			);
+			name = Network;
+			path = Network;
+			sourceTree = "<group>";
+		};
+		C3FF737BFB4E3D5CD6D3BF6F /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				9050B01613E614EC54932715 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		C7264A45DE254666F709200C /* MumblieTests */ = {
+			isa = PBXGroup;
+			children = (
+				0EC98910F613EA32A5F0D1D0 /* AudioTests.swift */,
+				90F711357E72D156B4571B15 /* InteropTests.swift */,
+				64E1A737931C3AD084A09DE4 /* NetworkTests.swift */,
+				8CCA0D98FB93A5D694020846 /* RadioTests.swift */,
+			);
+			name = MumblieTests;
+			path = MumblieTests;
+			sourceTree = "<group>";
+		};
+		F5D5D5C62F0DBD56D71D77F6 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				C3FF737BFB4E3D5CD6D3BF6F /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		2A247CD7CB1A6D97D678F0E1 /* MumblieTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9B518961F6047F488FAA8BA2 /* Build configuration list for PBXNativeTarget "MumblieTests" */;
+			buildPhases = (
+				F69CB2E03D366689A6EC3EB7 /* Sources */,
+				AB3DDF65334F8031F45FC966 /* Frameworks */,
+				21B7D21DF95D207CF90AF07D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				71979A7DF65756BD1004E0A5 /* PBXTargetDependency */,
+			);
+			name = MumblieTests;
+			productName = MumblieTests;
+			productReference = D011299EB68CB4C14FFEE947 /* MumblieTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		6EDF2AB41BAEC2D488CDB16C /* Mumblie */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C9A059BA82F93373493300EA /* Build configuration list for PBXNativeTarget "Mumblie" */;
+			buildPhases = (
+				5851D6F818A2CBAA8092870C /* Sources */,
+				C49F07648A17D83D199B6BE5 /* Frameworks */,
+				D8FC724555233681C0CB6B52 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Mumblie;
+			productName = Mumblie;
+			productReference = 341C14ADF44C1703FA1BBD08 /* Mumblie.app */;
+			productType = "com.apple.product-type.application";
+		};
+		90C085DA72F9D64C2F4AF70E /* MumblieUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 97AF84F4AC3E120D09A5D28F /* Build configuration list for PBXNativeTarget "MumblieUITests" */;
+			buildPhases = (
+				4201E4C9A738850C00FAAF46 /* Sources */,
+				EF9D430F7C60F3E883E2C321 /* Frameworks */,
+				9AD605FA6198FF0AA5C3DD4E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				592AD63E468567FC967D3FAA /* PBXTargetDependency */,
+			);
+			name = MumblieUITests;
+			productName = MumblieUITests;
+			productReference = B260F562C4CCAF97E7DD6F44 /* MumblieUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E10722BC8913709B9687A998 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+			};
+			buildConfigurationList = 1535417A3ECF95356EF5FA9E /* Build configuration list for PBXProject "Mumblie" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = es;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				es,
+				Base,
+			);
+			mainGroup = 125DCA1C851C57B0B6185B32;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 17CDCD26671FFDE3EF8395FF /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				6EDF2AB41BAEC2D488CDB16C /* Mumblie */,
+				2A247CD7CB1A6D97D678F0E1 /* MumblieTests */,
+				90C085DA72F9D64C2F4AF70E /* MumblieUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		21B7D21DF95D207CF90AF07D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9AD605FA6198FF0AA5C3DD4E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D8FC724555233681C0CB6B52 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5E96BDAA90AE9C97F845B573 /* Assets.xcassets in Resources */,
+				D9E6F586B0734210BF3BE060 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4201E4C9A738850C00FAAF46 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				21425EDC2F1C7E2AA5189C5F /* MumblieUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5851D6F818A2CBAA8092870C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8D26365B1D3435FDDC2952A8 /* OpusCodec.swift in Sources */,
+				003018610A4918F2B61B4FBE /* RadioAudio.swift in Sources */,
+				C60447F3567F6C0D1D06B6C7 /* MumblieApp.swift in Sources */,
+				E473184329C6AF36CFF27A15 /* MumbleClient.swift in Sources */,
+				0C4C649CD9B00DC64442A52D /* MumbleSession.swift in Sources */,
+				50B3474B20E7785F905BB989 /* MumbleWire.swift in Sources */,
+				5317D9D747ABAFA2F90B45E6 /* Radio.swift in Sources */,
+				9AED1B2B4B69EDE0844CA4E4 /* Station.swift in Sources */,
+				2FE2BC59FBC657DD31ED00CA /* Materials.swift in Sources */,
+				42926DBD522DEC2E3EA096A9 /* RadioDisplay.swift in Sources */,
+				4D8643A2E0E831E47E4DF3FE /* RadioView.swift in Sources */,
+				E270DA661F8C4FD5FDEFBB07 /* StationSettings.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F69CB2E03D366689A6EC3EB7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0BDAD0D464AED0CCC7E8E4A3 /* AudioTests.swift in Sources */,
+				E918A0926C509DB42D6953ED /* InteropTests.swift in Sources */,
+				B2B5E0D0B1F568F2E258FF43 /* NetworkTests.swift in Sources */,
+				5879137103C0BF401A22297A /* RadioTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		592AD63E468567FC967D3FAA /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = Mumblie;
+			target = 6EDF2AB41BAEC2D488CDB16C /* Mumblie */;
+			targetProxy = 3861AFD74174397CDA5C3E8E /* PBXContainerItemProxy */;
+		};
+		71979A7DF65756BD1004E0A5 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = Mumblie;
+			target = 6EDF2AB41BAEC2D488CDB16C /* Mumblie */;
+			targetProxy = 4DF02769A9EA790F87CF04A9 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1AC39B9B955F4F248D45D231 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Mumblie/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.beachlab.mumblie;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		3B5C19B0F4D0FA63D9DC4313 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.beachlab.mumblieuitests;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = Mumblie;
+			};
+			name = Debug;
+		};
+		5723D1C75FE4574893377E33 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Mumblie/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.beachlab.mumblie;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		60BAF3D5B0A6CC1A9C15F75B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		6F1C697A460C44E8CCD24CB8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.beachlab.mumblietests;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Mumblie.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Mumblie";
+			};
+			name = Debug;
+		};
+		7D466698ADC571BC828B54EE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		950F8F015A8A5500800711AC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.beachlab.mumblietests;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Mumblie.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Mumblie";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		E90FEEB60F12D5C5CF90EE9B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.beachlab.mumblieuitests;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = Mumblie;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1535417A3ECF95356EF5FA9E /* Build configuration list for PBXProject "Mumblie" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7D466698ADC571BC828B54EE /* Debug */,
+				60BAF3D5B0A6CC1A9C15F75B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		97AF84F4AC3E120D09A5D28F /* Build configuration list for PBXNativeTarget "MumblieUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E90FEEB60F12D5C5CF90EE9B /* Release */,
+				3B5C19B0F4D0FA63D9DC4313 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		9B518961F6047F488FAA8BA2 /* Build configuration list for PBXNativeTarget "MumblieTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				950F8F015A8A5500800711AC /* Release */,
+				6F1C697A460C44E8CCD24CB8 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C9A059BA82F93373493300EA /* Build configuration list for PBXNativeTarget "Mumblie" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1AC39B9B955F4F248D45D231 /* Release */,
+				5723D1C75FE4574893377E33 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = E10722BC8913709B9687A998 /* Project object */;
+}

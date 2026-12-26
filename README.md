@@ -1,0 +1,40 @@
+<img src="Mumblie/Assets.xcassets/AppIcon.appiconset/AppIcon.png" alt="Mumblie" width="104">
+
+# Mumblie
+
+Walkie-talkie para iPhone con iOS 18 o posterior. El cliente Mumble está escrito en Swift y la interfaz en SwiftUI. Se compila con Xcode 27 sin paquetes externos.
+
+## Conectar y hablar
+
+1. Pulsa el botón naranja o el engranaje. Escribe tu nombre en Mumble, la dirección y el puerto del servidor. Después introduce la contraseña si hace falta. El puerto habitual es 64738.
+2. Pulsa **Guardar y conectar**. La pantalla muestra el canal confirmado por el servidor y el número de participantes, incluyéndote. Toca **Canales** para ver quién está o entrar en otro canal. Las flechas recorren la lista.
+3. Mantén pulsado **PTT** para transmitir. En el primer uso, concede permiso de micrófono y vuelve a pulsar. Suelta para escuchar. Dos iPhone que usen el mismo servidor y canal deben elegir nombres distintos.
+4. Si tu iPhone tiene [botón de Acción](https://support.apple.com/es-es/guide/shortcuts/apdfea15680b/ios), ve a **Ajustes → Botón de Acción → Atajo**, busca **Mumblie** y selecciona **Alternar transmisión**. Con la radio conectada, acciona el botón una vez para hablar y otra para parar. También puedes tocar PTT para cortar la transmisión. Con la radio apagada, el atajo abre la configuración o conecta sin transmitir.
+
+El atajo de iOS se ejecuta una vez por activación. La pulsación continua con detección de la suelta se hace en pantalla. El [botón lateral de bloqueo](https://developer.apple.com/documentation/appintents/hardware-interactions) y el botón de Acción son controles distintos.
+
+La comunicación es semidúplex. La transmisión se corta tras 60 segundos, al perder el foco, al perder el permiso de voz en el canal o al interrumpirse el audio. La pantalla permanece encendida durante la conexión. La radio se desconecta al pasar a segundo plano. La escucha con la pantalla bloqueada requeriría integrar [Push to Talk de Apple](https://developer.apple.com/documentation/pushtotalk) y un servicio de notificaciones compatible con el servidor.
+
+## Conexión y privacidad
+
+- El nombre, el servidor y el puerto se recuerdan en el dispositivo. Las contraseñas se guardan en el llavero local por servidor, puerto y nombre de usuario. Para borrar la contraseña de esa identidad, guarda de nuevo con la contraseña vacía.
+- El cliente valida TLS antes de autenticarse. Si cambia un certificado fijado o el servidor presenta uno sin confianza pública, confirma la huella SHA-256 con su administrador antes de aceptarla.
+- El micrófono se abre solo al transmitir. Los paquetes se procesan en memoria. La app no guarda grabaciones.
+- `Mumblie/Network` implementa un subconjunto del [protocolo de control](https://github.com/mumble-voip/mumble/blob/master/src/Mumble.proto) y del [protocolo de voz](https://github.com/mumble-voip/mumble/blob/master/src/MumbleProtocol.h). Negocia la versión 1.4 para utilizar tramas Opus clásicas con servidores posteriores. La voz viaja por el túnel TCP/TLS de Mumble. No se admiten certificados de usuario, códecs antiguos ni transporte UDP directo.
+- `Mumblie/Audio` utiliza AudioQueue, AVAudioConverter y AVAudioEngine. Envía tramas mono de 20 ms a 48 kHz y 32 kbit/s. Cada interlocutor tiene un decodificador independiente.
+
+## Compilación y pruebas
+
+Abre `Mumblie.xcodeproj` y elige el esquema **Mumblie**. Para instalar en tu iPhone selecciona tu equipo de firma y un identificador de app propio en Xcode. El simulador funciona sin perfil de firma.
+
+```sh
+xcodebuild -project Mumblie.xcodeproj -scheme Mumblie \
+  -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
+  -parallel-testing-enabled NO test
+```
+
+Para incluir un servidor predeterminado, puedes pasar `-xcconfig Local.xcconfig` a Xcode con los ajustes `MUMBLIE_HOST`, `MUMBLIE_PORT` y, opcionalmente, `MUMBLIE_PIN` (huella SHA-256 del certificado en hexadecimal). Estos datos quedarán visibles dentro de la app compilada. Las contraseñas se introducen únicamente desde la interfaz.
+
+Las pruebas de integración son opcionales. Usa un simulador dedicado y un servidor Mumble en `127.0.0.1` con certificado autofirmado, sin contraseña, con un canal llamado **Taller** y un segundo cliente **Echo** en el canal inicial que decodifique y retransmita audio Opus. Define `TEST_RUNNER_MUMBLIE_INTEROP_PORT` y `TEST_RUNNER_MUMBLIE_INTEROP_PIN` antes de ejecutar el comando. La huella debe ser hexadecimal SHA-256 en mayúsculas con dos puntos entre bytes. La prueba de interfaz guarda el servidor local en el simulador.
+
+La prueba de audio verifica la recepción de un tono de 750 Hz tras el recorrido de ida y vuelta. Las pruebas del PTT sustituyen la entrada del micrófono por un doble de prueba. En dos teléfonos, comprueba el sonido en ambos sentidos, el corte al soltar, el cambio de canal y el atajo físico con la radio en primer plano.
