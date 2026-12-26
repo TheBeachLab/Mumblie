@@ -50,7 +50,7 @@ struct StationSettings: View {
                     do { try radio.saveAndConnect(draft, password: password) }
                     catch { self.error = error.localizedDescription }
                 } label: {
-                    Label(radio.online ? "Volver a conectar" : "Guardar y conectar",
+                    Label(radio.online ? "Volver a conectar" : "Guardar y conectar" as LocalizedStringKey,
                           systemImage: "antenna.radiowaves.left.and.right")
                         .frame(maxWidth: .infinity)
                         .fontWeight(.semibold)
@@ -66,13 +66,17 @@ struct StationSettings: View {
                     Label("Mantén Mumblie en primer plano. Al salir de la app se desconecta la radio.", systemImage: "iphone")
                 }
                 .font(.subheadline)
+                Section {
+                    Link("Ayuda y soporte", destination: URL(string: "https://github.com/TheBeachLab/Mumblie#support")!)
+                    Link("Política de privacidad", destination: URL(string: "https://github.com/TheBeachLab/Mumblie/blob/main/PRIVACY.md")!)
+                }
             }
             .autocorrectionDisabled()
             .textInputAutocapitalization(.never)
             .scrollDismissesKeyboard(.interactively)
             .navigationTitle("Ajustes de radio")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cerrar") { dismiss() } } }
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cerrar") { dismiss() }.accessibilityIdentifier("closePanel") } }
             .onAppear { nameFocused = draft.username.isEmpty }
             .onChange(of: draft.normalized.account, initial: true) { _, account in
                 // Never carry a password typed for one destination to another.
@@ -114,7 +118,7 @@ struct ChannelList: View {
             }
             .navigationTitle(radio.channel?.name ?? "Mumble")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Cerrar") { dismiss() } } }
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Cerrar") { dismiss() }.accessibilityIdentifier("closePanel") } }
         }
         .tint(Color(0xff823d))
         .presentationDetents([.medium, .large])

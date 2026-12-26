@@ -38,7 +38,7 @@ struct RadioDisplay: View {
         }
     }
 
-    private var status: String {
+    private var status: LocalizedStringKey {
         switch radio.link {
         case .off: "RADIO APAGADA"
         case .connecting: "CONECTANDO"
@@ -48,7 +48,7 @@ struct RadioDisplay: View {
 
     private var title: String {
         switch radio.link {
-        case .off: radio.station.valid ? radio.station.username : "Sin conexión"
+        case .off: radio.station.valid ? radio.station.username : String(localized: "Sin conexión")
         case .connecting: radio.station.username
         case .online: radio.channel?.name ?? "Mumble"
         }
@@ -88,7 +88,7 @@ struct RadioDisplay: View {
                     Image(systemName: "speaker.wave.2.fill")
                     Text(speaker)
                 } else {
-                    Text(radio.station.host.isEmpty ? "Configurar servidor" : radio.station.host)
+                    Text(radio.station.host.isEmpty ? String(localized: "Configurar servidor") : radio.station.host)
                     Spacer(minLength: 0)
                     Image(systemName: "chevron.right")
                 }

@@ -100,13 +100,13 @@ final class RadioAudio: RadioSound {
                 guard let value = note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
                       AVAudioSession.InterruptionType(rawValue: value) == .began else { return }
                 MainActor.assumeIsolated {
-                    self?.fail("Se ha interrumpido el audio. Vuelve a conectar la radio.")
+                    self?.fail(String(localized: "Se ha interrumpido el audio. Vuelve a conectar la radio."))
                 }
             },
             center.addObserver(forName: AVAudioSession.mediaServicesWereResetNotification,
                                object: nil, queue: .main) { [weak self] _ in
                 MainActor.assumeIsolated {
-                    self?.fail("iOS ha reiniciado el audio. Vuelve a conectar la radio.")
+                    self?.fail(String(localized: "iOS ha reiniciado el audio. Vuelve a conectar la radio."))
                 }
             },
             center.addObserver(forName: AVAudioSession.routeChangeNotification,
@@ -118,7 +118,7 @@ final class RadioAudio: RadioSound {
                     guard let self else { return }
                     self.playback = nil
                     if self.microphone != nil {
-                        self.fail("Ha cambiado el micrófono. Vuelve a conectar la radio.")
+                        self.fail(String(localized: "Ha cambiado el micrófono. Vuelve a conectar la radio."))
                     }
                 }
             }

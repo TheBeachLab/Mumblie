@@ -11,7 +11,7 @@ final class MumblieUITests: XCTestCase {
         XCTAssertTrue(app.secureTextFields["password"].exists)
         XCTAssertTrue(app.textFields["host"].exists)
         XCTAssertTrue(app.textFields["port"].exists)
-        app.buttons["Cerrar"].tap()
+        app.buttons["closePanel"].tap()
         XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 3))
     }
 
@@ -30,9 +30,9 @@ final class MumblieUITests: XCTestCase {
         XCTAssertTrue(app.textFields["host"].waitForExistence(timeout: 4))
         func replace(_ id: String, with text: String) {
             let field = app.textFields[id]
-            field.tap()
-            // The default port can equal its placeholder. Always replace the whole value.
-            field.typeKey("a", modifierFlags: .command)
+            // Select the whole line, including a previous station or the default port.
+            // Command-A can be ignored with the simulator's software keyboard.
+            field.tap(withNumberOfTaps: 3, numberOfTouches: 1)
             field.typeText(text)
             XCTAssertEqual(field.value as? String, text)
         }
@@ -40,7 +40,7 @@ final class MumblieUITests: XCTestCase {
         replace("host", with: "127.0.0.1")
         replace("port", with: port)
         app.buttons["connect"].tap()
-        let trust = app.buttons["Confiar y conectar"]
+        let trust = app.buttons["trustCertificate"]
         if trust.waitForExistence(timeout: 2) {
             XCTAssertTrue(app.alerts.firstMatch.staticTexts.allElementsBoundByIndex.contains { $0.label.contains(pin) })
             trust.tap()

@@ -82,7 +82,7 @@ final class NetworkTests: XCTestCase {
     func testAuthRejectAndMissingSyncSession() throws {
         var state = MumbleSession()
         let rejection = try state.handle(.init(.reject, Data([8, 4])))
-        XCTAssertEqual(rejection, [.disconnected("Contraseña incorrecta.")])
+        XCTAssertEqual(rejection, [.disconnected(String(localized: "Contraseña incorrecta."))])
         XCTAssertThrowsError(try state.handle(.init(.sync, Data())))
         XCTAssertFalse(state.synced)
     }
@@ -130,5 +130,35 @@ final class NetworkTests: XCTestCase {
             XCTAssertEqual(try state.handle(.init(.tunnel, Data(bytes))), [])
         }
         XCTAssertTrue(state.synced)
+    }
+}
+
+extension NetworkTests {
+    func testAppLanguagesAndSystemPrompts() throws {
+        let bundle = Bundle.main
+        let languages = ["es", "en", "de", "fr", "it", "ja", "ko"]
+        for table in ["Localizable", "AppShortcuts", "InfoPlist"] {
+            func strings(_ language: String) throws -> [String: String] {
+                let url = bundle.bundleURL.appendingPathComponent("\(language).lproj/\(table).strings")
+                let data = try Data(contentsOf: url)
+                let values = try XCTUnwrap(PropertyListSerialization.propertyList(
+                    from: data, format: nil
+                ) as? [String: String])
+                XCTAssertTrue(values.values.allSatisfy { !$0.isEmpty }, "\(language) \(table)")
+                return values
+            }
+            let source = try strings("es")
+            for language in languages {
+                let translated = try strings(language)
+                XCTAssertEqual(Set(source.keys), Set(translated.keys), "\(language) \(table)")
+                if table == "AppShortcuts" {
+                    XCTAssertEqual(translated.count, 2)
+                    XCTAssertTrue(translated.values.allSatisfy { $0.contains("${applicationName}") })
+                } else if table == "InfoPlist" {
+                    XCTAssertNotNil(translated["NSMicrophoneUsageDescription"])
+                    XCTAssertNotNil(translated["NSLocalNetworkUsageDescription"])
+                }
+            }
+        }
     }
 }

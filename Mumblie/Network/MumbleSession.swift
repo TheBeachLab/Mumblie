@@ -89,12 +89,12 @@ struct MumbleSession {
             let rejection = try ControlFields(frame.body)
             let reason: String
             switch rejection.uint(1) {
-            case 2: reason = "El nombre de usuario no es válido."
-            case 3, 4: reason = "Contraseña incorrecta."
-            case 5: reason = "Ese nombre de usuario ya está en uso."
-            case 6: reason = "El servidor está lleno."
-            case 7: reason = "El servidor requiere un certificado de cliente."
-            default: reason = rejection.string(2) ?? "El servidor rechazó la conexión."
+            case 2: reason = String(localized: "El nombre de usuario no es válido.")
+            case 3, 4: reason = String(localized: "Contraseña incorrecta.")
+            case 5: reason = String(localized: "Ese nombre de usuario ya está en uso.")
+            case 6: reason = String(localized: "El servidor está lleno.")
+            case 7: reason = String(localized: "El servidor requiere un certificado de cliente.")
+            default: reason = rejection.string(2) ?? String(localized: "El servidor rechazó la conexión.")
             }
             return [.disconnected(reason)]
         case .sync:
@@ -133,12 +133,12 @@ struct MumbleSession {
         case .userRemove:
             let state = try ControlFields(frame.body)
             guard let id = state.uint(1) else { break }
-            if ownID == id { return [.disconnected(state.string(3) ?? "El servidor cerró tu sesión.")] }
+            if ownID == id { return [.disconnected(state.string(3) ?? String(localized: "El servidor cerró tu sesión."))] }
             users.removeValue(forKey: id)
             if synced { return [roster] }
         case .permissionDenied:
             let denial = try ControlFields(frame.body)
-            return [.message(denial.string(4) ?? "El servidor no permite esta acción.")]
+            return [.message(denial.string(4) ?? String(localized: "El servidor no permite esta acción."))]
         case .tunnel:
             // Drop individual invalid audio packets without tearing down the channel.
             guard synced, let audio = try? OpusTunnel.receive(frame.body) else { break }

@@ -134,7 +134,7 @@ final class Radio {
         moveTimeout = Task { [weak self] in
             do { try await Task.sleep(for: .seconds(10)) } catch { return }
             self?.disconnect()
-            self?.notice = "El servidor no ha confirmado el cambio de canal."
+            self?.notice = String(localized: "El servidor no ha confirmado el cambio de canal.")
         }
         client.join(channelID: id)
     }
@@ -183,7 +183,7 @@ final class Radio {
             guard online, !data.isEmpty || lastSpeaker == id else { return }
             if !data.isEmpty {
                 lastSpeaker = id
-                speaker = users[id] ?? "Voz"
+                speaker = users[id] ?? String(localized: "Voz")
             }
             speakerTimeout?.cancel()
             speakerTimeout = Task { [weak self] in
@@ -217,7 +217,7 @@ final class Radio {
         if trigger == .shortcut && source == .touch { release(); return }
         guard foreground, panel == nil, notice == nil, certificate == nil,
               !talking, online, pendingChannelID == nil else { return }
-        guard canSpeak else { notice = "Solo puedes escuchar en este canal."; return }
+        guard canSpeak else { notice = String(localized: "Solo puedes escuchar en este canal."); return }
         switch audio.permission {
         case .granted: break
         case .undetermined:
@@ -239,13 +239,13 @@ final class Radio {
             timeout = Task { [weak self] in
                 do { try await Task.sleep(for: .seconds(60)) } catch { return }
                 self?.release()
-                self?.notice = "Transmisión detenida al llegar a un minuto."
+                self?.notice = String(localized: "Transmisión detenida al llegar a un minuto.")
             }
         } catch { notice = error.localizedDescription }
     }
 
     private func showMicrophoneHelp() {
-        notice = "Activa el micrófono en Ajustes → Apps → Mumblie para poder hablar."
+        notice = String(localized: "Activa el micrófono en Ajustes → Apps → Mumblie para poder hablar.")
     }
 
     func release() {

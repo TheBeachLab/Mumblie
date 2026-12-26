@@ -1,0 +1,98 @@
+{
+  "sourceLanguage": "es",
+  "strings": {
+    "NSLocalNetworkUsageDescription": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para conectar con un servidor Mumble que elijas en tu red local."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mumblie connects to the Mumble server you choose on your local network."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mumblie verbindet sich mit dem von dir ausgewählten Mumble-Server im lokalen Netzwerk."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mumblie se connecte au serveur Mumble de votre choix sur votre réseau local."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mumblie si connette al server Mumble che scegli nella tua rete locale."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ローカルネットワーク上で指定したMumbleサーバーに接続します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "로컬 네트워크에서 선택한 Mumble 서버에 연결합니다."
+          }
+        }
+      }
+    },
+    "NSMicrophoneUsageDescription": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para enviar tu voz al canal de Mumble cuando actives el pulsador o el botón de Acción."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mumblie sends your voice to the Mumble channel when you transmit using PTT or the Action button."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mumblie sendet deine Stimme an den Mumble-Kanal, wenn du mit PTT oder der Aktionstaste sprichst."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mumblie transmet votre voix sur le canal Mumble lorsque vous utilisez PTT ou le bouton Action pour parler."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mumblie invia la tua voce al canale Mumble quando trasmetti con PTT o con il tasto Azione."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PTTまたはアクションボタンで送信するときに、Mumbleのチャンネルに音声を送ります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PTT 또는 동작 버튼으로 송신할 때 Mumble 채널에 음성을 전송합니다."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

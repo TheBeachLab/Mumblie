@@ -25,9 +25,9 @@ enum VoiceError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .codec: "No se ha podido procesar el audio Opus."
-        case .microphone(let status): "No se ha podido iniciar el micrófono (\(status))."
-        case .unavailable: "No hay una entrada de audio disponible."
+        case .codec: String(localized: "No se ha podido procesar el audio Opus.")
+        case .microphone(let status): String(localized: "No se ha podido iniciar el micrófono (\(status)).")
+        case .unavailable: String(localized: "No hay una entrada de audio disponible.")
         }
     }
 }

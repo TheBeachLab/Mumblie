@@ -55,11 +55,12 @@ struct RadioView: View {
             }
             Button("Cerrar", role: .cancel) {}
         } message: { Text(radio.notice ?? "") }
-        .alert(radio.previousPin == nil ? "Certificado desconocido" : "El certificado ha cambiado",
+        .alert(radio.previousPin == nil ? "Certificado desconocido" : "El certificado ha cambiado" as LocalizedStringKey,
                isPresented: Binding(get: { radio.certificate != nil },
                                     set: { if !$0 { radio.certificate = nil } }),
                presenting: radio.certificate) { pin in
             Button("Confiar y conectar") { radio.acceptCertificate(pin) }
+                .accessibilityIdentifier("trustCertificate")
             Button("Cancelar", role: .cancel) {}
         } message: { pin in
             Text("Comprueba la huella SHA-256 con el administrador de \(radio.station.host) antes de enviar tu contraseña.\n\n\(pin)")
@@ -89,7 +90,7 @@ struct RadioView: View {
             }
             .buttonStyle(RubberKey(radius: 25))
             .frame(width: 49, height: 49)
-            .accessibilityLabel(radio.link == .off ? "Conectar" : "Desconectar")
+            .accessibilityLabel(radio.link == .off ? "Conectar" : "Desconectar" as LocalizedStringKey)
             .accessibilityIdentifier("power")
         }.padding(.horizontal, 3)
     }
@@ -109,7 +110,7 @@ struct RadioView: View {
                 .disabled(radio.channels.count < 2)
             Button { radio.panel = .channels } label: {
                 Text("CANALES")
-                    .font(.system(size: 13, weight: .heavy, design: .rounded)).tracking(1.1)
+                    .font(.system(size: 13, weight: .heavy, design: .rounded)).tracking(1.1).lineLimit(1).minimumScaleFactor(0.75)
             }
             .frame(width: 124).accessibilityIdentifier("channels")
             .disabled(!radio.online)
@@ -124,7 +125,7 @@ struct RadioView: View {
         .disabled(radio.talking || radio.pendingChannelID != nil)
     }
 
-    private var instruction: String {
+    private var instruction: LocalizedStringKey {
         switch radio.link {
         case .off: radio.station.valid ? "PULSA PARA CONECTAR" : "PULSA PARA CONFIGURAR"
         case .connecting: "CONECTANDO…"
@@ -151,12 +152,12 @@ struct RadioView: View {
                 .accessibilityElement(children: .ignore)
                 .accessibilityAddTraits(.isButton)
                 .accessibilityIdentifier("ptt")
-                .accessibilityLabel(radio.talking ? "Terminar transmisión" : "Hablar")
+                .accessibilityLabel(radio.talking ? "Terminar transmisión" : "Hablar" as LocalizedStringKey)
                 .accessibilityAction { radio.toggleShortcut() }
         } else {
             Button { radio.power() } label: { TalkCap(pressed: false).contentShape(Circle()) }
                 .buttonStyle(.plain)
-                .accessibilityLabel(radio.station.valid ? "Conectar radio" : "Configurar radio")
+                .accessibilityLabel(radio.station.valid ? "Conectar radio" : "Configurar radio" as LocalizedStringKey)
                 .accessibilityIdentifier("start")
                 .disabled(radio.link == .connecting)
         }

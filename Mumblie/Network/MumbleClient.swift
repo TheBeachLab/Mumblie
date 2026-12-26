@@ -18,7 +18,7 @@ final class MumbleClient {
         disconnect()
         guard let endpoint = NWEndpoint.Port(rawValue: port), port > 0, !host.isEmpty,
               !host.utf8.contains(0), !username.isEmpty else {
-            onEvent?(.disconnected("Revisa el servidor, el puerto y tu nombre."))
+            onEvent?(.disconnected(String(localized: "Revisa el servidor, el puerto y tu nombre.")))
             return
         }
 
@@ -74,7 +74,7 @@ final class MumbleClient {
                     self.receive()
                 case .failed(let error), .waiting(let error):
                     self.close(.disconnected(error.localizedDescription))
-                case .cancelled: self.close(.disconnected("Conexión cerrada."))
+                case .cancelled: self.close(.disconnected(String(localized: "Conexión cerrada.")))
                 default: break
                 }
             }
@@ -87,7 +87,7 @@ final class MumbleClient {
                 guard let self, self.generation == id else { return }
                 let timeout: Duration = self.session.synced ? .seconds(25) : .seconds(15)
                 if self.lastReply.duration(to: .now) >= timeout {
-                    self.close(.disconnected("El servidor no responde."))
+                    self.close(.disconnected(String(localized: "El servidor no responde.")))
                     return
                 }
                 if self.session.synced {
@@ -154,11 +154,11 @@ final class MumbleClient {
                         }
                     }
                 } catch {
-                    self.close(.disconnected("Respuesta de Mumble no válida."))
+                    self.close(.disconnected(String(localized: "Respuesta de Mumble no válida.")))
                     return
                 }
                 if done || error != nil {
-                    self.close(.disconnected(error?.localizedDescription ?? "El servidor cerró la conexión."))
+                    self.close(.disconnected(error?.localizedDescription ?? String(localized: "El servidor cerró la conexión.")))
                 } else {
                     self.receive()
                 }

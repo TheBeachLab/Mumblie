@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		E4E70567A4E97C23E435DB90 /* AppShortcuts.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = E6B75DBC986DFE367D617B77 /* AppShortcuts.xcstrings */; };
+		57E0B0BD0E297A970A741A6F /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 8D1BC6DD34FD70BFF7727C14 /* InfoPlist.xcstrings */; };
+		71FE8183496173ED895E1206 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 4272165E609CEB45988F02A0 /* Localizable.xcstrings */; };
 		003018610A4918F2B61B4FBE /* RadioAudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 234D2A205A3BAB45B193FEA4 /* RadioAudio.swift */; };
 		0BDAD0D464AED0CCC7E8E4A3 /* AudioTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EC98910F613EA32A5F0D1D0 /* AudioTests.swift */; };
 		0C4C649CD9B00DC64442A52D /* MumbleSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC95B1598F7FCC9C4CE0336 /* MumbleSession.swift */; };
@@ -49,6 +52,9 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		E6B75DBC986DFE367D617B77 /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
+		8D1BC6DD34FD70BFF7727C14 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		4272165E609CEB45988F02A0 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		0E7D7845DD4F7F1B0E334BC2 /* Materials.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Materials.swift; sourceTree = "<group>"; };
 		0EC98910F613EA32A5F0D1D0 /* AudioTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AudioTests.swift; sourceTree = "<group>"; };
 		144CE340E9E7DDDB2D0EF5DD /* MumbleWire.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MumbleWire.swift; sourceTree = "<group>"; };
@@ -159,6 +165,9 @@
 			isa = PBXGroup;
 			children = (
 				9F1B78585CEC850674932444 /* Assets.xcassets */,
+				E6B75DBC986DFE367D617B77 /* AppShortcuts.xcstrings */,
+				8D1BC6DD34FD70BFF7727C14 /* InfoPlist.xcstrings */,
+				4272165E609CEB45988F02A0 /* Localizable.xcstrings */,
 				52DFCDA4449B013E7832A379 /* Audio */,
 				7AB1E80F1D86BC106F4ACDD6 /* Info.plist */,
 				50EB358662048795B2E7E318 /* MumblieApp.swift */,
@@ -282,6 +291,12 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				es,
+				en,
+				de,
+				fr,
+				it,
+				ja,
+				ko,
 				Base,
 			);
 			mainGroup = 125DCA1C851C57B0B6185B32;
@@ -318,6 +333,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				5E96BDAA90AE9C97F845B573 /* Assets.xcassets in Resources */,
+				E4E70567A4E97C23E435DB90 /* AppShortcuts.xcstrings in Resources */,
+				57E0B0BD0E297A970A741A6F /* InfoPlist.xcstrings in Resources */,
+				71FE8183496173ED895E1206 /* Localizable.xcstrings in Resources */,
 				D9E6F586B0734210BF3BE060 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -388,13 +406,13 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Mumblie/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
-				MARKETING_VERSION = 26.12.3;
+				MARKETING_VERSION = 26.12.4;
 				PRODUCT_BUNDLE_IDENTIFIER = org.beachlab.mumblie;
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = NO;
@@ -410,11 +428,11 @@
 			buildSettings = {
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
-				MARKETING_VERSION = 26.12.3;
+				MARKETING_VERSION = 26.12.4;
 				PRODUCT_BUNDLE_IDENTIFIER = org.beachlab.mumblieuitests;
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = NO;
@@ -431,13 +449,13 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Mumblie/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
-				MARKETING_VERSION = 26.12.3;
+				MARKETING_VERSION = 26.12.4;
 				PRODUCT_BUNDLE_IDENTIFIER = org.beachlab.mumblie;
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = NO;
@@ -512,11 +530,11 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
-				MARKETING_VERSION = 26.12.3;
+				MARKETING_VERSION = 26.12.4;
 				PRODUCT_BUNDLE_IDENTIFIER = org.beachlab.mumblietests;
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = NO;
@@ -598,11 +616,11 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
-				MARKETING_VERSION = 26.12.3;
+				MARKETING_VERSION = 26.12.4;
 				PRODUCT_BUNDLE_IDENTIFIER = org.beachlab.mumblietests;
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = NO;
@@ -618,11 +636,11 @@
 			buildSettings = {
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
-				MARKETING_VERSION = 26.12.3;
+				MARKETING_VERSION = 26.12.4;
 				PRODUCT_BUNDLE_IDENTIFIER = org.beachlab.mumblieuitests;
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = NO;

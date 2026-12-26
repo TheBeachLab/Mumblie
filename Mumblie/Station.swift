@@ -54,7 +54,7 @@ struct Station: Codable, Equatable {
 enum RadioKeychain {
     enum Failure: LocalizedError {
         case access
-        var errorDescription: String? { "No se ha podido acceder al llavero del iPhone." }
+        var errorDescription: String? { String(localized: "No se ha podido acceder al llavero del iPhone.") }
     }
 
     private static func query(_ key: String) -> [CFString: Any] {
