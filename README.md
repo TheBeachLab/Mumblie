@@ -2,7 +2,7 @@
 
 # Mumblie
 
-Walkie-talkie para iPhone con iOS 18 o posterior. El cliente Mumble está escrito en Swift y la interfaz en SwiftUI. Se compila con Xcode 27 sin paquetes externos.
+Walkie-talkie para iPhone con iOS 18 o posterior. El cliente Mumble está escrito en Swift y la interfaz en SwiftUI. Se compila con Xcode 27 sin paquetes externos. Disponible en español, inglés, alemán, francés, italiano, japonés y coreano.
 
 ## Conectar y hablar
 
@@ -38,3 +38,18 @@ Para incluir un servidor predeterminado, puedes pasar `-xcconfig Local.xcconfig`
 Las pruebas de integración son opcionales. Usa un simulador dedicado y un servidor Mumble en `127.0.0.1` con certificado autofirmado, sin contraseña, con un canal llamado **Taller** y un segundo cliente **Echo** en el canal inicial que decodifique y retransmita audio Opus. Define `TEST_RUNNER_MUMBLIE_INTEROP_PORT` y `TEST_RUNNER_MUMBLIE_INTEROP_PIN` antes de ejecutar el comando. La huella debe ser hexadecimal SHA-256 en mayúsculas con dos puntos entre bytes. La prueba de interfaz guarda el servidor local en el simulador.
 
 La prueba de audio verifica la recepción de un tono de 750 Hz tras el recorrido de ida y vuelta. Las pruebas del PTT sustituyen la entrada del micrófono por un doble de prueba. En dos teléfonos, comprueba el sonido en ambos sentidos, el corte al soltar, el cambio de canal y el atajo físico con la radio en primer plano.
+
+## Support
+
+[Get help with Mumblie](https://github.com/TheBeachLab/Mumblie/issues/new) · [Privacy policy in all seven languages](PRIVACY.md)
+
+Mumblie is an independent Mumble client for iPhone. Bring a server address, port and a unique display name. No Mumblie account is required. Ask the server operator about access, passwords or certificate changes. Keep the app open, join the same channel as your group, then hold PTT to talk. Grant microphone permission on the first attempt and press again. If you cannot transmit, check the channel permissions and the microphone setting for Mumblie in iOS.
+
+[Report a problem](https://github.com/TheBeachLab/Mumblie/issues/new) with your iOS and Mumblie versions, steps to reproduce it and what you expected. Issues are public. Omit server addresses, names of other users, passwords and other private information.
+
+- **Español** — [Pide ayuda](https://github.com/TheBeachLab/Mumblie/issues/new) sin incluir datos privados. Indica las versiones de iOS y Mumblie.
+- **Deutsch** — [Hilfe anfordern](https://github.com/TheBeachLab/Mumblie/issues/new). Gib die iOS- und Mumblie-Version an und lass private Daten weg.
+- **Français** — [Obtenir de l’aide](https://github.com/TheBeachLab/Mumblie/issues/new). Indiquez les versions d’iOS et de Mumblie sans données privées.
+- **Italiano** — [Chiedi assistenza](https://github.com/TheBeachLab/Mumblie/issues/new). Indica le versioni di iOS e Mumblie senza dati privati.
+- **日本語** — [サポートに問い合わせる](https://github.com/TheBeachLab/Mumblie/issues/new)。個人情報を除き、iOSとMumblieのバージョンをお知らせください。
+- **한국어** — [지원 요청](https://github.com/TheBeachLab/Mumblie/issues/new) 시 개인 정보 없이 iOS 및 Mumblie 버전을 알려 주세요.
