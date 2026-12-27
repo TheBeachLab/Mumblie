@@ -4738,6 +4738,236 @@
           }
         }
       }
+    },
+    "Servidores públicos": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servidores públicos"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Public servers"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffentliche Server"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serveurs publics"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server pubblici"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "公開サーバー"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "공개 서버"
+          }
+        }
+      }
+    },
+    "Alias temporal": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alias temporal"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temporary alias"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temporärer Name"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pseudo temporaire"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alias temporaneo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一時的な名前"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "임시 별명"
+          }
+        }
+      }
+    },
+    "Elige un canal y pulsa Conectar. Los demás podrán ver tu alias y oírte cuando transmitas. Tus ajustes se conservarán.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige un canal y pulsa Conectar. Los demás podrán ver tu alias y oírte cuando transmitas. Tus ajustes se conservarán."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a channel and tap Connect. Others can see your alias and hear you when you transmit. Your settings will stay the same."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle einen Kanal und tippe auf „Verbinden“. Andere sehen deinen Namen und hören dich, wenn du sendest. Deine Einstellungen bleiben erhalten."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez un canal et touchez « Se connecter ». Les autres verront votre pseudo et vous entendront quand vous émettrez. Vos réglages seront conservés."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli un canale e tocca Connetti. Gli altri vedranno il tuo alias e ti sentiranno quando trasmetti. Le tue impostazioni resteranno invariate."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "チャンネルを選び、「接続」をタップしてください。他の人に一時的な名前が表示され、送信中は声が聞こえます。保存済みの設定は変わりません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "채널을 선택하고 연결을 탭하세요. 다른 사람에게 별명이 표시되며 송신할 때 목소리가 들립니다. 저장한 설정은 유지됩니다."
+          }
+        }
+      }
+    },
+    "El canal público no está disponible. Elige otro canal.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El canal público no está disponible. Elige otro canal."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This public channel is unavailable. Choose another channel."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser öffentliche Kanal ist nicht verfügbar. Wähle einen anderen Kanal."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce canal public est indisponible. Choisissez un autre canal."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo canale pubblico non è disponibile. Scegline un altro."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この公開チャンネルは利用できません。別のチャンネルを選んでください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 공개 채널을 사용할 수 없습니다. 다른 채널을 선택하세요."
+          }
+        }
+      }
+    },
+    "No se pudo verificar el certificado del servidor público.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo verificar el certificado del servidor público."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The public server’s certificate could not be verified."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Zertifikat des öffentlichen Servers konnte nicht überprüft werden."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de vérifier le certificat du serveur public."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile verificare il certificato del server pubblico."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "公開サーバーの証明書を検証できませんでした。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "공개 서버의 인증서를 확인할 수 없습니다."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -2,7 +2,8 @@ import Foundation
 
 struct MumbleChannel: Identifiable, Hashable {
     let id: UInt32
-    let name: String
+    var name: String
+    var canEnter = true
 }
 
 enum MumbleEvent: Equatable {
@@ -27,7 +28,7 @@ struct MumbleSession {
     }
 
     private var users: [UInt32: User] = [:]
-    private var channels: [UInt32: String] = [:]
+    private var channels: [UInt32: MumbleChannel] = [:]
     private var ownID: UInt32?
     private var sequence: UInt32 = 0
 
@@ -57,7 +58,7 @@ struct MumbleSession {
     }
 
     func join(channelID: UInt32) -> MumbleFrame? {
-        guard let ownID, channels[channelID] != nil, currentChannel != channelID else { return nil }
+        guard let ownID, channels[channelID]?.canEnter == true, currentChannel != channelID else { return nil }
         var state = ControlBody()
         state.set(1, UInt64(ownID))
         state.set(5, UInt64(channelID))
@@ -74,7 +75,7 @@ struct MumbleSession {
     }
 
     private var channelList: MumbleEvent {
-        let list = channels.map { MumbleChannel(id: $0.key, name: $0.value) }.sorted { $0.id < $1.id }
+        let list = channels.values.sorted { $0.id < $1.id }
         return .channels(list, current: currentChannel)
     }
 
@@ -105,8 +106,13 @@ struct MumbleSession {
             return [.connected, channelList, roster, .canSpeak(!muted)]
         case .channelState:
             let state = try ControlFields(frame.body)
-            if let id = state.uint(1), let name = state.string(3) {
-                channels[id] = name
+            if let id = state.uint(1), let name = state.string(3) ?? channels[id]?.name {
+                var room = channels[id] ?? MumbleChannel(id: id, name: name)
+                room.name = name
+                // ChannelState.can_enter is optional, and updates may omit the name.
+                if let allowed = state.uint(13) { room.canEnter = allowed != 0 }
+                guard channels[id] != room else { break }
+                channels[id] = room
                 if synced { return [channelList] }
             }
         case .channelRemove:

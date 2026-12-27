@@ -15,6 +15,15 @@ El atajo de iOS se ejecuta una vez por activación. La pulsación continua con d
 
 La comunicación es semidúplex. La transmisión se corta tras 60 segundos, al perder el foco, al perder el permiso de voz en el canal o al interrumpirse el audio. La pantalla permanece encendida durante la conexión. La radio se desconecta al pasar a segundo plano. La escucha con la pantalla bloqueada requeriría integrar [Push to Talk de Apple](https://developer.apple.com/documentation/pushtotalk) y un servicio de notificaciones compatible con el servidor.
 
+## Servidores públicos en TestFlight 26.12.6
+
+Abre **Ajustes de radio → Servidores públicos**, elige una sala y pulsa **Conectar**. El alias temporal se puede editar. Para hablar con otra persona, elegid la misma sala en el mismo servidor y usad alias distintos.
+
+- [GameMania](https://gamemania.org/en/mumble-en/) ofrece **Talk 1**, **Talk 2** y **Talk 3**.
+- [Chapril](https://www.chapril.org/mumble) propone sus salas con nombres de playas. Mumblie incluye **Bol**, **Caprera** y **El Nido**.
+
+La lista está integrada en la app. Abrirla no consulta los servidores. El enlace de cada operador permite leer sus condiciones. Al conectar como invitado, el servidor verá tu IP y el alias elegido. Comprueba quién está en la sala antes de transmitir. La app conserva el servidor personal, evita enviar contraseñas en este modo y comprueba el canal con el servidor antes de habilitar PTT o Morse. Si la sala ya no está disponible, elige otra.
+
 ## Morse en TestFlight 26.12.5
 
 Toca **MORSE** en la rejilla del altavoz. La flecha superior devuelve la radio al modo de voz. La velocidad se regula con − y +, de 6 a 20 palabras por minuto (WPM). Un punto dura 1,2 segundos divididos por las WPM. Una raya dura tres puntos. Las pausas son de uno, tres y siete puntos entre señales, letras y palabras, respectivamente, según [UIT-R M.1677](https://www.itu.int/rec/R-REC-M.1677/en).
@@ -49,6 +58,8 @@ Para incluir un servidor predeterminado, puedes pasar `-xcconfig Local.xcconfig`
 Las pruebas de integración son opcionales. Usa un simulador dedicado y un servidor Mumble en `127.0.0.1` con certificado autofirmado, sin contraseña, con un canal llamado **Taller** y un segundo cliente **Echo** en el canal inicial que decodifique y retransmita audio Opus. Define `TEST_RUNNER_MUMBLIE_INTEROP_PORT` y `TEST_RUNNER_MUMBLIE_INTEROP_PIN` antes de ejecutar el comando. La huella debe ser hexadecimal SHA-256 en mayúsculas con dos puntos entre bytes. La prueba de interfaz guarda el servidor local en el simulador.
 
 La prueba de audio verifica la recepción de un tono de 750 Hz tras el recorrido de ida y vuelta. Las pruebas del PTT sustituyen la entrada del micrófono por un doble de prueba. En dos teléfonos, comprueba el sonido en ambos sentidos, el corte al soltar, el cambio de canal y el atajo físico con la radio en primer plano.
+
+Para comprobar las sugerencias en un simulador, activa `TEST_RUNNER_MUMBLIE_VERIFY_PUBLIC=1` al ejecutar `RadioTests/testGuestAccessToPublicServersWhenRequested`. Esta prueba contacta con cada operador una vez, usa un alias aleatorio y verifica una entrada sin transmitir audio. Las pruebas ordinarias omiten las conexiones públicas.
 
 ## Support
 

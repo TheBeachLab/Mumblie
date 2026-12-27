@@ -10,12 +10,27 @@ struct StationSettings: View {
 
     init(radio: Radio) {
         self.radio = radio
-        _draft = State(initialValue: radio.station)
+        _draft = State(initialValue: radio.savedStation)
     }
 
     var body: some View {
         NavigationStack {
             Form {
+                NavigationLink {
+                    PublicRoomPicker(radio: radio)
+                } label: {
+                    Label {
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text("Servidores públicos")
+                            Text(PublicServer.suggestions.map(\.name).joined(separator: " · "))
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                        }
+                    } icon: {
+                        Image(systemName: "globe")
+                    }
+                }
+                .accessibilityIdentifier("publicServers")
                 Section {
                     TextField("Tu nombre", text: $draft.username)
                         .accessibilityIdentifier("username")
@@ -77,7 +92,7 @@ struct StationSettings: View {
             .navigationTitle("Ajustes de radio")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cerrar") { dismiss() }.accessibilityIdentifier("closePanel") } }
-            .onAppear { nameFocused = draft.username.isEmpty }
+            .onAppear { nameFocused = draft.username.isEmpty && !draft.host.isEmpty }
             .onChange(of: draft.normalized.account, initial: true) { _, account in
                 // Never carry a password typed for one destination to another.
                 password = ""
@@ -89,6 +104,84 @@ struct StationSettings: View {
         }
         .tint(Color(0xff823d))
     }
+}
+
+private struct PublicRoomPicker: View {
+    let radio: Radio
+    @State private var alias = "Radio\(Int.random(in: 10000...99999))"
+    @State private var selection: PublicRoom?
+    @FocusState private var editingAlias: Bool
+
+    var body: some View {
+        Form {
+            Section {
+                LabeledContent("Alias temporal") {
+                    TextField("Tu nombre", text: $alias)
+                        .focused($editingAlias)
+                        .multilineTextAlignment(.trailing)
+                        .onSubmit { editingAlias = false }
+                        .accessibilityIdentifier("guestAlias")
+                }
+            } footer: {
+                Text("Elige un canal y pulsa Conectar. Los demás podrán ver tu alias y oírte cuando transmitas. Tus ajustes se conservarán.")
+            }
+            ForEach(PublicServer.suggestions) { server in
+                Section {
+                    ForEach(server.rooms, id: \.self) { name in
+                        roomRow(PublicRoom(server: server, name: name))
+                    }
+                } header: {
+                    Link(destination: server.info) {
+                        HStack(alignment: .firstTextBaseline) {
+                            Text(server.name).font(.headline)
+                            Spacer()
+                            Image(systemName: "arrow.up.right.square")
+                        }
+                    }
+                    .textCase(nil)
+                } footer: {
+                    Text(verbatim: "\(server.host):\(server.port)")
+                        .font(.footnote.monospaced())
+                }
+            }
+        }
+        .navigationTitle("Servidores públicos")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .confirmationAction) {
+                Button("Conectar") {
+                    if let selection { radio.connectAsGuest(to: selection, alias: alias) }
+                }
+                .disabled(selection?.server.guest(alias: alias).valid != true)
+                .accessibilityIdentifier("guestConnect")
+            }
+        }
+    }
+
+    private func roomRow(_ room: PublicRoom) -> some View {
+        let selected = selection == room
+        return Button {
+            editingAlias = false
+            selection = room
+        } label: {
+            HStack {
+                Image(systemName: selected ? "checkmark.circle.fill" : "circle")
+                    .foregroundStyle(selected ? AnyShapeStyle(.tint) : AnyShapeStyle(.tertiary))
+                Text(room.name).foregroundStyle(.primary)
+                Spacer()
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(selected ? .isSelected : [])
+        .accessibilityIdentifier("publicRoom." + room.name)
+    }
+}
+
+#Preview("Servidores públicos") {
+    NavigationStack { PublicRoomPicker(radio: Radio(station: Station())) }
+        .preferredColorScheme(.dark)
+        .tint(Color(0xff823d))
 }
 
 struct ChannelList: View {
@@ -105,8 +198,10 @@ struct ChannelList: View {
                                 Text(channel.name).foregroundStyle(.primary)
                                 Spacer()
                                 if channel.id == radio.channelID { Image(systemName: "checkmark") }
+                                else if !channel.canEnter { Image(systemName: "lock.fill") }
                             }
                         }
+                        .disabled(!channel.canEnter)
                     }
                 }
                 Section("En este canal · \(radio.users.count)") {

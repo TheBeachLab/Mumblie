@@ -106,7 +106,8 @@ struct ControlFields {
             switch key & 7 {
             case 0:
                 let value = try input.protobufNumber()
-                if field <= 10 { numbers[field] = value }
+                // Keep bounded storage, including ChannelState.can_enter (13).
+                if field <= 13 { numbers[field] = value }
             case 1: _ = try input.take(8)
             case 2:
                 let count = try input.protobufNumber()

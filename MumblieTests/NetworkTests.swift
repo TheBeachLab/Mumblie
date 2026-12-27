@@ -79,6 +79,18 @@ final class NetworkTests: XCTestCase {
         XCTAssertEqual(kicked, [.disconnected("bye")])
     }
 
+    func testRoomPermissionCanChangeWithoutRenamingTheChannel() throws {
+        var state = try synchronizedSession()
+        var locked = channels
+        locked[0].canEnter = false
+        let denied = try state.handle(.init(.channelState, Data([8, 0, 104, 0])))
+        XCTAssertEqual(denied, [.channels(locked, current: 7)])
+        XCTAssertNil(state.join(channelID: 0))
+        let allowed = try state.handle(.init(.channelState, Data([8, 0, 104, 1])))
+        XCTAssertEqual(allowed, [.channels(channels, current: 7)])
+        XCTAssertNotNil(state.join(channelID: 0))
+    }
+
     func testAuthRejectAndMissingSyncSession() throws {
         var state = MumbleSession()
         let rejection = try state.handle(.init(.reject, Data([8, 4])))

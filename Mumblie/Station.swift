@@ -51,6 +51,41 @@ struct Station: Codable, Equatable {
     }
 }
 
+/// Bundled choices. Browsing them needs neither a directory request nor a login.
+struct PublicServer: Identifiable, Hashable {
+    let name: String
+    let host: String
+    let port: UInt16
+    let rooms: [String]
+    let info: URL
+    var id: String { host }
+
+    static let suggestions = [
+        PublicServer(name: "GameMania", host: "mumble.gamemania.org", port: 42069,
+                     rooms: ["Talk 1", "Talk 2", "Talk 3"],
+                     info: URL(string: "https://gamemania.org/en/mumble-en/")!),
+        PublicServer(name: "Chapril", host: "mumble.chapril.org", port: 64738,
+                     rooms: ["Bol", "Caprera", "El Nido"],
+                     info: URL(string: "https://www.chapril.org/mumble")!)
+    ]
+
+    func guest(alias: String) -> Station {
+        Station(host: host, port: String(port), username: alias).normalized
+    }
+}
+
+struct PublicRoom: Equatable {
+    let server: PublicServer
+    let name: String
+
+    // Channel IDs can change between visits. Never guess between duplicate names.
+    func resolve(in channels: [MumbleChannel]) -> UInt32? {
+        let matches = channels.filter { $0.name == name }
+        guard matches.count == 1, let room = matches.first, room.canEnter else { return nil }
+        return room.id
+    }
+}
+
 enum RadioKeychain {
     enum Failure: LocalizedError {
         case access

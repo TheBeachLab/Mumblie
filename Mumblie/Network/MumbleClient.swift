@@ -14,7 +14,8 @@ final class MumbleClient {
     private var keepAlive: Task<Void, Never>?
     private var lastReply = ContinuousClock.now
 
-    func connect(host: String, port: UInt16, username: String, password: String, fingerprint: String?) {
+    func connect(host: String, port: UInt16, username: String, password: String, fingerprint: String?,
+                 requireSystemTrust: Bool = false) {
         disconnect()
         guard let endpoint = NWEndpoint.Port(rawValue: port), port > 0, !host.isEmpty,
               !host.utf8.contains(0), !username.isEmpty else {
@@ -43,8 +44,9 @@ final class MumbleClient {
             let accepted: Bool
             if let fingerprint {
                 // A saved pin remains mandatory even if a different cert is publicly trusted.
-                accepted = fingerprint.uppercased().replacingOccurrences(of: ":", with: "")
+                let matches = fingerprint.uppercased().replacingOccurrences(of: ":", with: "")
                     == presented.replacingOccurrences(of: ":", with: "")
+                accepted = matches && (!requireSystemTrust || SecTrustEvaluateWithError(trust, nil))
             } else {
                 accepted = SecTrustEvaluateWithError(trust, nil)
             }

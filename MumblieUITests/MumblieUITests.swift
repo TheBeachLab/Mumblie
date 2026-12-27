@@ -16,6 +16,42 @@ final class MumblieUITests: XCTestCase {
     }
 
     @MainActor
+    func testPublicRoomsAreOptionalAndDoNotChangeMyAccount() {
+        let app = XCUIApplication()
+        app.launchArguments += ["-AppleLanguages", "(es)", "-AppleLocale", "es_ES"]
+        app.launch()
+        continueAfterFailure = false
+        XCTAssertTrue(app.buttons["settings"].waitForExistence(timeout: 10))
+        app.buttons["settings"].tap()
+        XCTAssertTrue(app.buttons["publicServers"].waitForExistence(timeout: 5))
+        let original = app.textFields["host"].value as? String
+        let username = app.textFields["username"].value as? String
+        app.buttons["publicServers"].tap()
+        let connect = app.buttons["guestConnect"]
+        XCTAssertTrue(connect.waitForExistence(timeout: 5))
+        XCTAssertFalse(connect.isEnabled)
+        XCTAssertTrue((app.textFields["guestAlias"].value as? String)?.hasPrefix("Radio") == true)
+        let first = app.buttons["publicRoom.Talk 1"]
+        let second = app.buttons["publicRoom.El Nido"]
+        first.tap()
+        XCTAssertTrue(first.isSelected)
+        XCTAssertTrue(connect.isEnabled)
+        second.tap()
+        XCTAssertTrue(second.isSelected)
+        XCTAssertFalse(first.isSelected)
+        let item = XCTAttachment(screenshot: app.screenshot())
+        item.name = "Mumblie-Public"
+        item.lifetime = .keepAlways
+        add(item)
+        app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(app.textFields["host"].waitForExistence(timeout: 4))
+        XCTAssertEqual(app.textFields["host"].value as? String, original)
+        XCTAssertEqual(app.textFields["username"].value as? String, username)
+        app.buttons["closePanel"].tap()
+        XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 3))
+    }
+
+    @MainActor
     func testMorsePracticeAndPreview() {
         let app = XCUIApplication()
         app.launch()
