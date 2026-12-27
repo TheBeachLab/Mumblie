@@ -5,6 +5,7 @@ import SwiftUI
 @Observable
 final class Radio {
     static let shared = Radio()
+    let morse = MorseDesk()
 
     enum Link { case off, connecting, online }
     enum Panel: Int, Identifiable {
@@ -24,7 +25,7 @@ final class Radio {
     private(set) var trigger: Trigger?
     private(set) var beganAt: Date?
     var panel: Panel? {
-        didSet { if panel != nil { release() } }
+        didSet { if panel != nil { release(); morse.stop() } }
     }
     var notice: String?
     var certificate: String?
@@ -37,6 +38,16 @@ final class Radio {
     @ObservationIgnored private var speakerTimeout: Task<Void, Never>?
     @ObservationIgnored private var lastSpeaker: UInt32?
     @ObservationIgnored private var foreground = false
+
+    var canUseMorse: Bool {
+        foreground && !talking && panel == nil && certificate == nil && notice == nil && link != .connecting
+    }
+    var canSendMorse: Bool { canUseMorse && online && canSpeak && pendingChannelID == nil }
+
+    func sendMorse(_ packet: Data, end: Bool) {
+        guard online, morse.transmitting, end || canSendMorse else { return }
+        client.sendOpus(packet, end: end)
+    }
 
     var online: Bool { link == .online }
     var talking: Bool { trigger != nil }
@@ -54,6 +65,8 @@ final class Radio {
         self.station = station
         self.client = client
         self.audio = audio
+        morse.radio = self
+        audio.onPCM = { [weak self] id, pcm in self?.morse.receive(pcm, from: id, end: false) }
         client.onEvent = { [weak self] in self?.receive($0) }
         audio.onPacket = { [weak self] packet in
             guard let self, self.online, self.talking else { return }
@@ -67,7 +80,7 @@ final class Radio {
 
     func sceneChanged(_ phase: ScenePhase) {
         foreground = phase == .active
-        if !foreground { release() }
+        if !foreground { release(); morse.stop() }
         // An ordinary Mumble server cannot wake a suspended iOS app via APNs.
         if phase == .background { disconnect() }
         UIApplication.shared.isIdleTimerDisabled = foreground && online
@@ -111,6 +124,7 @@ final class Radio {
     }
 
     func disconnect() {
+        morse.reset()
         release()
         clearSpeaker()
         client.disconnect()
@@ -126,7 +140,7 @@ final class Radio {
     }
 
     func join(_ id: UInt32) {
-        guard online, !talking, pendingChannelID == nil else { return }
+        guard online, !talking, !morse.running, pendingChannelID == nil else { return }
         panel = nil
         guard id != channelID, channels.contains(where: { $0.id == id }) else { return }
         // Keep the mic closed until the server confirms the new destination.
@@ -170,6 +184,7 @@ final class Radio {
         case .channels(let list, let current):
             if pendingChannelID == current { clearMove() }
             if current != channelID {
+                morse.reset()
                 release()
                 clearSpeaker()
             }
@@ -178,8 +193,9 @@ final class Radio {
         case .users(let present):
             users = present
         case .voice(let id, let data, let end):
-            guard online, !talking else { return }
+            guard online, !talking, !morse.running, morse.mode != .practice else { return }
             audio.play(data, session: id, end: end)
+            if end { morse.receive(nil, from: id, end: true) }
             guard online, !data.isEmpty || lastSpeaker == id else { return }
             if !data.isEmpty {
                 lastSpeaker = id
@@ -192,8 +208,9 @@ final class Radio {
             }
         case .canSpeak(let allowed):
             canSpeak = allowed
-            if !allowed { release() }
+            if !allowed { release(); if morse.transmitting { morse.stop() } }
         case .message(let text):
+            morse.stop()
             clearMove()
             release()
             notice = text
@@ -208,6 +225,7 @@ final class Radio {
     }
 
     func toggleShortcut() {
+        if morse.mode != nil { morse.stop(); return }
         if talking { release(); return }
         if link == .off { power(); return }
         press(.shortcut)
@@ -215,7 +233,7 @@ final class Radio {
 
     func press(_ source: Trigger) {
         if trigger == .shortcut && source == .touch { release(); return }
-        guard foreground, panel == nil, notice == nil, certificate == nil,
+        guard morse.mode == nil, foreground, panel == nil, notice == nil, certificate == nil,
               !talking, online, pendingChannelID == nil else { return }
         guard canSpeak else { notice = String(localized: "Solo puedes escuchar en este canal."); return }
         switch audio.permission {

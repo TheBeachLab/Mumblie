@@ -15,6 +15,17 @@ El atajo de iOS se ejecuta una vez por activación. La pulsación continua con d
 
 La comunicación es semidúplex. La transmisión se corta tras 60 segundos, al perder el foco, al perder el permiso de voz en el canal o al interrumpirse el audio. La pantalla permanece encendida durante la conexión. La radio se desconecta al pasar a segundo plano. La escucha con la pantalla bloqueada requeriría integrar [Push to Talk de Apple](https://developer.apple.com/documentation/pushtotalk) y un servicio de notificaciones compatible con el servidor.
 
+## Morse en TestFlight 26.12.5
+
+Toca **MORSE** en la rejilla del altavoz. La flecha superior devuelve la radio al modo de voz. La velocidad se regula con − y +, de 6 a 20 palabras por minuto (WPM). Un punto dura 1,2 segundos divididos por las WPM. Una raya dura tres puntos. Las pausas son de uno, tres y siete puntos entre señales, letras y palabras, respectivamente, según [UIT-R M.1677](https://www.itu.int/rec/R-REC-M.1677/en).
+
+- **Manual** emite en el canal conectado. Toca brevemente el botón naranja CW para un punto o mantenlo pulsado para una raya. Las dos teclas pequeñas generan señales de duración fija. La pantalla muestra el texto mientras escribes.
+- **Escribir** convierte un mensaje a Morse internacional. Admite A–Z, Ñ, cifras y signos habituales. Normaliza las vocales acentuadas y señala los caracteres incompatibles. **Escuchar** reproduce el mensaje solo en el iPhone. **Emitir** envía los tonos al canal y **Detener** corta la emisión. Cada mensaje debe caber en 60 segundos.
+- **Recibir** interpreta los tonos de 700 Hz del audio del canal. Usa la velocidad del emisor como referencia. El receptor ajusta la duración estimada y mantiene un contexto independiente por participante. Muestra el último emisor detectado. Otras frecuencias, voces, cortes de audio y ritmos irregulares pueden provocar errores.
+- **Práctica** funciona sin conexión. El árbol ilumina el recorrido de cada letra. Empieza a 6 WPM y prueba un punto seguido de una raya para formar A. Las pausas separan letras y palabras automáticamente.
+
+El modo Morse no abre el micrófono. Durante una emisión, el botón de Acción permite detenerla. El audio se codifica en Opus y los demás clientes Mumble pueden oírlo sin instalar Mumblie. No se conserva un historial en disco.
+
 ## Conexión y privacidad
 
 - El nombre, el servidor y el puerto se recuerdan en el dispositivo. Las contraseñas se guardan en el llavero local por servidor, puerto y nombre de usuario. Para borrar la contraseña de esa identidad, guarda de nuevo con la contraseña vacía.

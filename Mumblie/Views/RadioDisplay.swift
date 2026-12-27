@@ -1,7 +1,8 @@
 import SwiftUI
 
-struct RadioDisplay: View {
-    let radio: Radio
+struct RadioGlass<Content: View>: View {
+    let transmitting: Bool
+    @ViewBuilder let content: () -> Content
 
     var body: some View {
         let border = RoundedRectangle(cornerRadius: 23, style: .continuous)
@@ -12,9 +13,9 @@ struct RadioDisplay: View {
             border.fill(LinearGradient.finish(0x484b4b, 0x222526, 0x111314)).padding(3.5)
             glass.fill(.black).padding(10)
             ZStack {
-                LinearGradient.finish(radio.talking ? 0xf45c19 : 0xe7a33f,
-                                      radio.talking ? 0xff9358 : 0xffcf72,
-                                      radio.talking ? 0xff612f : 0xf6b850)
+                LinearGradient.finish(transmitting ? 0xf45c19 : 0xe7a33f,
+                                      transmitting ? 0xff9358 : 0xffcf72,
+                                      transmitting ? 0xff612f : 0xf6b850)
                 Grain().opacity(0.21)
                 Canvas { context, size in
                     var grid = Path()
@@ -26,7 +27,7 @@ struct RadioDisplay: View {
                 }
                 glass.strokeBorder(Color(0x5d2d00).opacity(0.82), lineWidth: 5)
                     .blur(radius: 4).offset(y: 2)
-                content.padding(.horizontal, 16).padding(.vertical, 11)
+                content().padding(.horizontal, 16).padding(.vertical, 11)
                 LinearGradient(stops: [
                     .init(color: .white.opacity(0.19), location: 0),
                     .init(color: .white.opacity(0.055), location: 0.41),
@@ -36,6 +37,14 @@ struct RadioDisplay: View {
             .clipShape(glass)
             .padding(13)
         }
+    }
+}
+
+struct RadioDisplay: View {
+    let radio: Radio
+
+    var body: some View {
+        RadioGlass(transmitting: radio.talking) { content }
     }
 
     private var status: LocalizedStringKey {

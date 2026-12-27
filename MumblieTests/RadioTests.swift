@@ -7,6 +7,7 @@ private final class TestSound: RadioSound {
     var permission = AVAudioApplication.recordPermission.granted
     var onPacket: ((Data) -> Void)?
     var onError: ((String) -> Void)?
+    var onPCM: ((UInt32, AVAudioPCMBuffer) -> Void)?
     var starts = 0
     var capturing = false
     func startListening() throws {}

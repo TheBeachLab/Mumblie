@@ -5,6 +5,20 @@ struct RadioView: View {
     @GestureState private var touching = false
 
     var body: some View {
+        Group {
+            if radio.morse.mode != nil {
+                MorseView(radio: radio, desk: radio.morse)
+            } else {
+                voicePanel
+            }
+        }
+        .background { Casing() }
+        .modifier(RadioPanels(radio: radio))
+        .onDisappear { radio.release(); radio.morse.stop() }
+        .sensoryFeedback(.impact(weight: .medium), trigger: radio.talking)
+    }
+
+    private var voicePanel: some View {
         GeometryReader { geo in
             let h = geo.size.height
             let width = min(geo.size.width - 50, 390)
@@ -23,6 +37,7 @@ struct RadioView: View {
                 keys.frame(height: min(55, max(44, h * 0.073)))
                 Spacer(minLength: 12)
                 Grille().frame(height: min(108, h * 0.128)).padding(.horizontal, 4)
+                    .overlay { morseButton }
                 Spacer(minLength: 12)
                 talkKey.frame(width: key, height: key)
                 Spacer(minLength: 4)
@@ -39,34 +54,22 @@ struct RadioView: View {
             .frame(width: width, height: h)
             .frame(maxWidth: .infinity)
         }
-        .background { Casing() }
-        .sheet(item: $radio.panel) { panel in
-            switch panel {
-            case .settings: StationSettings(radio: radio)
-            case .channels: ChannelList(radio: radio)
-            }
+    }
+
+    // An overlay keeps the original speaker, channel keys and PTT geometry.
+    private var morseButton: some View {
+        Button {
+            radio.morse.select(radio.online ? .manual : .practice)
+        } label: {
+            Text(verbatim: "MORSE")
+                .font(.system(size: 12, weight: .heavy, design: .rounded))
+                .tracking(1.7)
+                .foregroundStyle(Color(0xffad6a))
         }
-        .alert("Mumblie", isPresented: Binding(
-            get: { radio.notice != nil && radio.panel == nil },
-            set: { if !$0 { radio.notice = nil } }
-        )) {
-            if radio.link == .off {
-                Button("Revisar ajustes") { radio.panel = .settings }
-            }
-            Button("Cerrar", role: .cancel) {}
-        } message: { Text(radio.notice ?? "") }
-        .alert(radio.previousPin == nil ? "Certificado desconocido" : "El certificado ha cambiado" as LocalizedStringKey,
-               isPresented: Binding(get: { radio.certificate != nil },
-                                    set: { if !$0 { radio.certificate = nil } }),
-               presenting: radio.certificate) { pin in
-            Button("Confiar y conectar") { radio.acceptCertificate(pin) }
-                .accessibilityIdentifier("trustCertificate")
-            Button("Cancelar", role: .cancel) {}
-        } message: { pin in
-            Text("Comprueba la huella SHA-256 con el administrador de \(radio.station.host) antes de enviar tu contraseña.\n\n\(pin)")
-        }
-        .onDisappear { radio.release() }
-        .sensoryFeedback(.impact(weight: .medium), trigger: radio.talking)
+        .buttonStyle(RubberKey(radius: 10, inset: 5))
+        .frame(width: 86, height: 44)
+        .accessibilityIdentifier("morse")
+        .disabled(radio.talking || radio.link == .connecting || radio.pendingChannelID != nil)
     }
 
     private var header: some View {
@@ -167,4 +170,37 @@ struct RadioView: View {
 #Preview {
     RadioView(radio: Radio(station: Station()))
         .preferredColorScheme(.dark)
+}
+
+private struct RadioPanels: ViewModifier {
+    @Bindable var radio: Radio
+
+    func body(content: Content) -> some View {
+        content
+            .sheet(item: $radio.panel) { panel in
+                switch panel {
+                case .settings: StationSettings(radio: radio)
+                case .channels: ChannelList(radio: radio)
+                }
+            }
+            .alert("Mumblie", isPresented: Binding(
+                get: { radio.notice != nil && radio.panel == nil },
+                set: { if !$0 { radio.notice = nil } }
+            )) {
+                if radio.link == .off {
+                    Button("Revisar ajustes") { radio.panel = .settings }
+                }
+                Button("Cerrar", role: .cancel) {}
+            } message: { Text(radio.notice ?? "") }
+            .alert(radio.previousPin == nil ? "Certificado desconocido" : "El certificado ha cambiado" as LocalizedStringKey,
+                   isPresented: Binding(get: { radio.certificate != nil },
+                                        set: { if !$0 { radio.certificate = nil } }),
+                   presenting: radio.certificate) { pin in
+                Button("Confiar y conectar") { radio.acceptCertificate(pin) }
+                    .accessibilityIdentifier("trustCertificate")
+                Button("Cancelar", role: .cancel) {}
+            } message: { pin in
+                Text("Comprueba la huella SHA-256 con el administrador de \(radio.station.host) antes de enviar tu contraseña.\n\n\(pin)")
+            }
+    }
 }

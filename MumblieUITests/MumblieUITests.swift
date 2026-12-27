@@ -15,6 +15,44 @@ final class MumblieUITests: XCTestCase {
         XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 3))
     }
 
+    @MainActor
+    func testMorsePracticeAndPreview() {
+        let app = XCUIApplication()
+        app.launch()
+        continueAfterFailure = false
+        func snapshot(_ name: String) {
+            let item = XCTAttachment(screenshot: app.screenshot())
+            item.name = name
+            item.lifetime = .keepAlways
+            add(item)
+        }
+        XCTAssertTrue(app.buttons["morse"].waitForExistence(timeout: 10))
+        snapshot("Mumblie-Main")
+        app.buttons["morse"].tap()
+        XCTAssertTrue(app.buttons["morseMode3"].isSelected)
+        app.buttons["morseDash"].tap()
+        let display = app.staticTexts["morseText"]
+        XCTAssertTrue(display.waitForExistence(timeout: 3))
+        XCTAssertTrue(display.wait(for: \.label, toEqual: "T", timeout: 3))
+        snapshot("Mumblie-Training")
+        app.buttons["morseMode1"].tap()
+        let draft = app.textViews["morseDraft"].firstMatch
+        let input = draft.exists ? draft : app.textFields["morseDraft"].firstMatch
+        input.tap()
+        input.typeText("SOS 73")
+        snapshot("Mumblie-Write")
+        app.buttons["morseKeyboard"].tap()
+        XCTAssertFalse(app.buttons["morseSend"].isEnabled)
+        snapshot("Mumblie-Encode")
+        app.buttons["morsePreview"].tap()
+        XCTAssertTrue(app.buttons["morseStop"].waitForExistence(timeout: 3))
+        app.buttons["morseStop"].tap()
+        app.buttons["morseMode2"].tap()
+        snapshot("Mumblie-Receive")
+        app.buttons["morseBack"].tap()
+        XCTAssertTrue(app.buttons["start"].waitForExistence(timeout: 3))
+    }
+
     #if targetEnvironment(simulator)
     @MainActor
     func testConnectMoveAndPowerOff() throws {
@@ -30,9 +68,14 @@ final class MumblieUITests: XCTestCase {
         XCTAssertTrue(app.textFields["host"].waitForExistence(timeout: 4))
         func replace(_ id: String, with text: String) {
             let field = app.textFields[id]
-            // Select the whole line, including a previous station or the default port.
-            // Command-A can be ignored with the simulator's software keyboard.
-            field.tap(withNumberOfTaps: 3, numberOfTouches: 1)
+            // A dedicated simulator may already have the exact station saved.
+            // Avoid retyping it when the software keyboard has not selected the line.
+            if field.value as? String == text { return }
+            if field.value as? String == field.placeholderValue && id != "port" {
+                field.tap()
+            } else {
+                field.tap(withNumberOfTaps: 3, numberOfTouches: 1)
+            }
             field.typeText(text)
             XCTAssertEqual(field.value as? String, text)
         }
@@ -50,6 +93,15 @@ final class MumblieUITests: XCTestCase {
         shot.name = "Radio conectada"
         shot.lifetime = .keepAlways
         add(shot)
+        app.buttons["morse"].tap()
+        XCTAssertTrue(app.buttons["morseMode0"].isSelected)
+        app.buttons["morseKey"].press(forDuration: 0.3)
+        XCTAssertTrue(app.staticTexts["morseText"].wait(for: \.label, toEqual: "T", timeout: 3))
+        let manual = XCTAttachment(screenshot: app.screenshot())
+        manual.name = "Mumblie-Manual"
+        manual.lifetime = .keepAlways
+        add(manual)
+        app.buttons["morseBack"].tap()
         app.buttons["channels"].tap()
         XCTAssertTrue(app.buttons["Taller"].waitForExistence(timeout: 4))
         app.buttons["Taller"].tap()

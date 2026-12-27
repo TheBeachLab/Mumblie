@@ -110,6 +110,7 @@ struct Grille: View {
 
 struct RubberKey: ButtonStyle {
     var radius: CGFloat = 14
+    var inset: CGFloat = 0
     @Environment(\.isEnabled) private var enabled
 
     func makeBody(configuration: Configuration) -> some View {
@@ -134,6 +135,7 @@ struct RubberKey: ButtonStyle {
             .offset(y: down ? 0.7 : -2.4)
             .brightness(down ? -0.07 : 0)
         }
+        .padding(.vertical, inset)
         .contentShape(shape)
         .animation(.easeOut(duration: 0.07), value: down)
     }
@@ -159,6 +161,7 @@ struct Lamp: View {
 /// Deep collar, concentric machining marks and a domed orange polymer key.
 struct TalkCap: View {
     let pressed: Bool
+    var morse = false
     var body: some View {
         GeometryReader { proxy in
             let d = min(proxy.size.width, proxy.size.height)
@@ -189,9 +192,9 @@ struct TalkCap: View {
                         .padding(d * 0.049)
                         .shadow(color: .white.opacity(0.55), radius: 0.55, y: 1)
                     VStack(spacing: d * 0.033) {
-                        Image(systemName: "mic.fill")
+                        Image(systemName: morse ? "waveform" : "mic.fill")
                             .font(.system(size: d * 0.19, weight: .bold))
-                        Text("PTT").font(.system(size: d * 0.093, weight: .black, design: .rounded))
+                        Text(verbatim: morse ? "CW" : "PTT").font(.system(size: d * 0.093, weight: .black, design: .rounded))
                             .tracking(d * 0.012).padding(.leading, d * 0.012)
                     }
                     .foregroundStyle(Color(0x311a11))

@@ -5,6 +5,7 @@ import Foundation
 @MainActor
 protocol RadioSound: AnyObject {
     var permission: AVAudioApplication.recordPermission { get }
+    var onPCM: ((UInt32, AVAudioPCMBuffer) -> Void)? { get set }
     var onPacket: ((Data) -> Void)? { get set }
     var onError: ((String) -> Void)? { get set }
     func startListening() throws
@@ -19,6 +20,7 @@ final class RadioAudio: RadioSound {
     var permission: AVAudioApplication.recordPermission { AVAudioApplication.shared.recordPermission }
     var onPacket: ((Data) -> Void)?
     var onError: ((String) -> Void)?
+    var onPCM: ((UInt32, AVAudioPCMBuffer) -> Void)?
 
     private let session = AVAudioSession.sharedInstance()
     private var observers: [NSObjectProtocol] = []
@@ -70,7 +72,7 @@ final class RadioAudio: RadioSound {
             if !data.isEmpty, playback?.engine.isRunning != true {
                 playback = try Playback()
             }
-            playback?.receive(data, from: sender, end: end)
+            playback?.receive(data, from: sender, end: end, onPCM: onPCM)
         } catch {
             fail(error.localizedDescription)
         }
@@ -188,7 +190,8 @@ private final class Playback {
         try engine.start()
     }
 
-    func receive(_ data: Data, from sender: UInt32, end: Bool) {
+    func receive(_ data: Data, from sender: UInt32, end: Bool,
+                 onPCM: ((UInt32, AVAudioPCMBuffer) -> Void)?) {
         let matching = streams.first { $0.sender == sender }
         if data.isEmpty {
             if end { matching?.decoder = nil }
@@ -201,7 +204,10 @@ private final class Playback {
         }
         do {
             if stream.decoder == nil { stream.decoder = try OpusDecoder() }
-            if let pcm = try stream.decoder?.decode(data) { stream.enqueue(pcm) }
+            if let pcm = try stream.decoder?.decode(data) {
+                onPCM?(sender, pcm)
+                stream.enqueue(pcm)
+            }
             if end { stream.decoder = nil }
         } catch {
             // A bad frame affects only the sender. Don't terminate a healthy radio connection.
